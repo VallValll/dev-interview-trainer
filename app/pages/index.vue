@@ -1,13 +1,11 @@
-<script setup lang="ts">
-import { useMainStore } from '~/stores/useMainStore';
-
-const mainStore = useMainStore();
-</script>
-
 <template>
-  <section>
-    <h1 class="px-4">Nuxt starter page</h1>
-    <p>Counter: {{ mainStore.count }}</p>
-    <button type="button" @click="mainStore.increment">Increment</button>
+  <section class="home">
+    <div class="home__panel">
+      <a class="home__link" href="">Список вопросов</a>
+      <a class="home__link" href="">Начать тестирование</a>
+      <a class="home__link" href="">Статистика</a>
+    </div>
   </section>
 </template>
+
+<style scoped src="./index.scss"></style>

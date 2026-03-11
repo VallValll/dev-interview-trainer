@@ -21,7 +21,11 @@ html {
 
 /* stylelint-disable-next-line no-descending-specificity */
 body {
+  background: #f3f1ea;
+  color: #1b1b1b;
+  font-family: "PT Serif", Georgia, serif;
   -webkit-font-smoothing: antialiased;
+  margin: 0;
   -webkit-tap-highlight-color: transparent;
   text-decoration-skip: objects;
   text-rendering: optimizelegibility;

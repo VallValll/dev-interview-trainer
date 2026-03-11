@@ -1,0 +1,58 @@
+.home {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(45, 85, 140, 0.3), transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(210, 98, 63, 0.2), transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(25, 111, 94, 0.2), transparent 45%),
+    #f3f1ea;
+  display: grid;
+  min-height: 100vh;
+  padding: vc(20);
+  place-items: center;
+
+  &__panel {
+    backdrop-filter: blur(vc(8));
+    background: rgba(255, 255, 255, 0.92);
+    border: vc(1) solid rgba(27, 27, 27, 0.08);
+    border-radius: vc(22);
+    box-shadow: 0 vc(30) vc(60) rgba(20, 20, 20, 0.16);
+    display: grid;
+    gap: vc(18);
+    padding: vc(36);
+    width: min(vc(520), 100%);
+
+    @include devices {
+      border-radius: vc(18);
+      padding: vc(24);
+    }
+  }
+
+  &__link {
+    background: #dbe8d2;
+    border: vc(1) solid rgba(31, 36, 50, 0.12);
+    border-radius: vc(16);
+    color: #1f2432;
+    display: block;
+    font-size: vc(18);
+    letter-spacing: vc(0.2);
+    padding: vc(18) vc(20);
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+
+    @include hover {
+      background: #c3d7b5;
+      border-color: rgba(31, 36, 50, 0.2);
+      box-shadow: 0 vc(12) vc(24) rgba(31, 36, 50, 0.18);
+      transform: translateY(vc(-2));
+    }
+
+    &:focus-visible {
+      outline: vc(3) solid rgba(29, 74, 128, 0.5);
+      outline-offset: vc(2);
+    }
+
+    @include devices {
+      font-size: vc(16);
+      padding: vc(16);
+    }
+  }
+}
