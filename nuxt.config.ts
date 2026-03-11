@@ -2,12 +2,50 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@pinia/nuxt', '@nuxtjs/tailwindcss'],
+  modules: ['@pinia/nuxt', '@nuxtjs/tailwindcss', '@vite-pwa/nuxt'],
 
-  css: ['@/assets/styles/tailwind.css', '@/assets/styles/main.scss'],
+  css: ['@/assets/styles/main.scss'],
   tailwindcss: {
-    cssPath: false,
+    cssPath: '@/assets/css/tailwind.css',
     configPath: 'tailwind.config.cjs'
+  },
+  runtimeConfig: {
+    public: {
+      supabaseUrl: '',
+      supabaseAnonKey: ''
+    }
+  },
+  pwa: {
+    registerType: 'autoUpdate',
+    includeAssets: ['favicon.ico', 'robots.txt'],
+    manifest: {
+      name: 'Dev Interview Trainer',
+      short_name: 'Interview Trainer',
+      description: 'Training app for technical interviews.',
+      theme_color: '#111827',
+      background_color: '#111827',
+      display: 'standalone',
+      scope: '/',
+      start_url: '/',
+      icons: [
+        {
+          src: '/pwa-192.png',
+          sizes: '192x192',
+          type: 'image/png'
+        },
+        {
+          src: '/pwa-512.png',
+          sizes: '512x512',
+          type: 'image/png'
+        },
+        {
+          src: '/pwa-512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any maskable'
+        }
+      ]
+    }
   },
 
   vite: {
@@ -25,11 +63,15 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Nuxt Template',
+      title: 'Dev Interview Trainer',
       meta: [
         {
           name: 'description',
-          content: 'A starter project for Nuxt'
+          content: 'Training app for technical interviews.'
+        },
+        {
+          name: 'theme-color',
+          content: '#111827'
         }
       ]
     }

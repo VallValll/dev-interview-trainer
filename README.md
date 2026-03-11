@@ -20,6 +20,19 @@ yarn install
 bun install
 ```
 
+Create a local env file:
+
+```bash
+cp .env.example .env
+```
+
+Fill in:
+
+```bash
+SUPABASE_URL=...
+SUPABASE_ANON_KEY=...
+```
+
 ## Development Server
 
 Start the development server on `http://localhost:3000`:
